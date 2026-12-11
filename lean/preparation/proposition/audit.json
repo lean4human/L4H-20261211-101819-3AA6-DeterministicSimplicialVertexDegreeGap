@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper’s arbitrary generation is read where its second largest distinct value and the derivative order are defined. Generations zero and one are excluded.",
+      "clause": "generation-and-labels",
+      "conclusion": "The assertion must hold for every valid labeling at every eligible generation, since relabeling preserves incidence and degree.",
+      "definitions": "The ambient type and root name the vertices. The generation and parent together specify the new vertex label.",
+      "dependencies": "Freshness follows from the two labeling hypotheses and the fact that older faces contain only the root and labels of earlier steps.",
+      "hypotheses": "Injectivity on pairs and avoidance of the root guarantee the distinct fresh vertices of the unconstrained model by induction on the generation.",
+      "nonvacuity": "A natural-number labeling can reserve zero for the seed and use an injective pair code with a finite subset encoded by its binary mask.",
+      "quantifiers": "The natural generation is universally quantified with lower bound two, as required for the two distinct ordered values.",
+      "scope_and_credit": "The universal claim comes from the sentence after equation forty-three in the original article by Dorogovtsev and Krapivsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is included as a choice and produces a singleton. Every produced simplex is itself nonempty.",
+      "clause": "growth-from-a-single-vertex",
+      "conclusion": "Every new face consists of the designated new vertex and a subset of its parent. Earlier faces remain present.",
+      "definitions": "The base is the family containing the single root. The update takes the union of the old family and all new labeled faces.",
+      "dependencies": "The recurrence uses natural recursion, finite union, powerset and image. No assumption on the realized degrees is inserted into the update.",
+      "hypotheses": "Labels are fresh and distinct. Parents come from the entire previous nonempty face family with no dimension cap.",
+      "nonvacuity": "The root face persists, giving at least one parent per step and supplying a visible realization of growth.",
+      "quantifiers": "The recurrence produces a finite face family at each natural step, applying the update to every parent in the previous family.",
+      "scope_and_credit": "The unconstrained model is defined by the source abstract and Section Two, subsection A on pages one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex contributes zero, as at generation zero. The domain bound enters the extremal assertion rather than the degree definition.",
+      "clause": "distinct-vertex-degrees",
+      "conclusion": "The image in a finite set gives exactly the attained distinct natural degrees, with equal counts represented only once.",
+      "definitions": "An edge is a face of cardinality two. The degree of a singleton is the cardinality of the filtered containing edges.",
+      "dependencies": "Finite cardinality and image compute the ordinary incidence count. These operations do not use any supposition about degree distribution.",
+      "hypotheses": "Faces used for both the vertex filter and the edge filter belong to the same generation of the unconstrained complex.",
+      "nonvacuity": "The root is a singleton in each family and yields a degree in the image. Newly born singleton children supply a second value from generation two on.",
+      "quantifiers": "At the selected generation, every singleton face contributes one degree and every candidate containing edge is tested.",
+      "scope_and_credit": "The introduction identifies vertex upper degree with ordinary degree. Equation thirty-two on page four specifies distinct values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial two generations have one distinct value each. At generation two the witnesses are three and two, regardless of the number of vertices with degree three.",
+      "clause": "attained-ordered-extrema",
+      "conclusion": "These conditions characterize the final two entries in the source’s ascending list of distinct degrees.",
+      "definitions": "The largest value bounds the entire image. The second value bounds every member strictly below the largest.",
+      "dependencies": "The comparisons are natural-number comparisons on the degree image and require no separate maximum operation or convention for ties.",
+      "hypotheses": "Both witnesses must occur in the degree image and the second must be strictly smaller than the largest.",
+      "nonvacuity": "A last-step child of a singleton has one neighbor. The root acquires at least one distinct new neighbor at each step, so it has degree at least two here.",
+      "quantifiers": "There is an attained ordered pair at each eligible generation and the two comparisons quantify over the whole finite degree image.",
+      "scope_and_credit": "The definitions immediately following equation thirty-four on page five identify the extreme entries used in equation forty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At generation two the derivative is evaluation at zero and the only summand is the binomial coefficient at zero times zero factorial, giving one.",
+      "clause": "exact-positive-gap",
+      "conclusion": "The derivative multiplies the series coefficient by the factorial of its order. Each resulting factorial quotient is the corresponding binomial coefficient times the factorial of the complementary index.",
+      "definitions": "The coefficient of the required power in the exponential times the geometric series is the sum of the reciprocals of factorials through that order.",
+      "dependencies": "Only elementary coefficient extraction is needed to identify the right side with the source derivative. The fixed degree-set shift gives no value for this gap.",
+      "hypotheses": "The lower bound makes natural subtraction by two exact. The order of the extrema and the range of the index make the remaining natural subtractions exact.",
+      "nonvacuity": "The two extrema exist at every eligible generation by the growth rule. The prescribed sum always contains its initial factorial term.",
+      "quantifiers": "For each eligible generation the equation is imposed on the two attained extrema. The summation index runs inclusively from zero to the generation minus two.",
+      "scope_and_credit": "Equation forty-three is the authors’ exact vertex conjecture. The Lean target states its positive direction as a proposition for either proof or disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "57501e80cad09a072c82042e874ccacad10e1e215a9d535620a5965c34985480",
+  "repository": "lean4human/L4H-20261211-101819-3AA6-DeterministicSimplicialVertexDegreeGap",
+  "reviewer_operation": "site-review-DQ6pR23M-44GJtJcJ0s3Lw9P9_fhkHfrmKEZgqvNjwI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is the one-vertex unconstrained growth rule in the abstract and Section Two, subsection A, the edge-incidence vertex degree in the introduction, the distinct list in equation thirty-two, and the two extrema and exact all-generation conjecture at equation forty-three on page five. Every defining choice and each bound has a clause. Two is exactly the first generation at which the second distinct degree and the derivative order are defined. The last clause replaces only the derivative expression by an algebraically equal sum and retains the full equality. The conjecture belongs to Dorogovtsev and Krapivsky. It is independent in scope from their separately stated degree-set shift.",
+  "source_digest": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee",
+  "target_id": "proposition"
+}

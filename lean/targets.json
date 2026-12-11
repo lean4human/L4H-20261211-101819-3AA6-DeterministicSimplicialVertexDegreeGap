@@ -24,6 +24,30 @@
           "value": "确定无约束的确定性单纯复形中每个具有至少两种度值的代数的最大与次大互异顶点度之差。"
         }
       },
+      "review": {
+        "boundary_cases": "Generation zero has only degree zero and generation one only degree one. Generation two is the first eligible case and has distinct degrees one, two and three. At this generation the source derivative is of order zero and the finite sum has one term, equal to one.",
+        "correspondence": {
+          "conclusion": "There are attained largest and second-largest distinct vertex degrees whose difference is the specified finite sum. The sum equals the derivative at zero in the source.",
+          "correspondence": "The Lean recurrence keeps all old faces and inserts each fresh label into every subset of its parent. Finite image removes repeated degree values. Two membership conditions, strict ordering and the two universal bounds identify the last two degrees of the source list.",
+          "definitions": "Section Two, subsection A starts from one vertex and grows every nonempty face with its own new vertex. Vertex upper degree in the introduction counts incident edges, and equation thirty-two discards repetitions.",
+          "hypotheses": "Use the unconstrained model and any natural generation from two onward. The Lean labeling conditions ensure that each parent gets its own new vertex in each step and that this vertex is different from the seed.",
+          "reviewer": "site-review-DQ6pR23M-44GJtJcJ0s3Lw9P9_fhkHfrmKEZgqvNjwI",
+          "scope": "This formalizes the vertex gap conjecture in equation forty-three. The positive-dimensional shift in equation thirty-four and the later formulae for multiplicities or asymptotics have separate scopes.",
+          "source_statement": "Section Two, subsection C, page five of the first arXiv version states the exact difference in equation forty-three and conjectures its validity at every eligible generation."
+        },
+        "dependencies": "The target imports Mathlib for finite sets and natural arithmetic. Comparison with the source uses its growth and distinct-degree definitions and the coefficient formula for the product of the exponential and geometric series. The statement does not require an external theorem about positive dimensions.",
+        "domains": "Generation, degree, factorial argument and summation index are natural numbers in the target. The paper uses differentiation at zero and its value is identified with the natural finite sum by coefficient extraction.",
+        "evidence": {
+          "audit_sha256": "2d66b5d9a8871a15d2a6039b11a1d4c0654f3fca1556aac21a33b554e0a2b341",
+          "owner_pull_request": 1,
+          "proposal_sha256": "57501e80cad09a072c82042e874ccacad10e1e215a9d535620a5965c34985480"
+        },
+        "nonvacuity": "Natural numbers admit a root and a globally injective code for a time and finite parent, for instance using binary codes for finite subsets and a pairing code shifted away from zero. At any eligible generation an immediately attached singleton child has degree one and the original vertex has at least two neighbors.",
+        "preparer": "site-publication-03477b2e25724d040bfa62a287f77056c423618b",
+        "reviewer": "site-review-DQ6pR23M-44GJtJcJ0s3Lw9P9_fhkHfrmKEZgqvNjwI",
+        "source_sha256": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee",
+        "target_digest": "a3e4f2c1ca13de6dd26e16975e266d8274f8deed3cb43dc2a2c0ccef6b784af2"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "03477b2e25724d040bfa62a287f77056c423618b",
         "sha256": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a3e4f2c1ca13de6dd26e16975e266d8274f8deed3cb43dc2a2c0ccef6b784af2"
     }
   }
