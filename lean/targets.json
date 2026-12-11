@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101819-3AA6-DeterministicSimplicialVertexDegreeGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer generation $n\\ge 2$, let $M(n)$ and $\\widetilde M(n)$ be the largest and second-largest elements of the set of distinct vertex degrees in the generation-$n$ complex. With $m=n-2$, prove the conjectured identity\n$$\nM(n)-\\widetilde M(n) = \\left.\\frac{d^{m}}{dx^{m}}\\!\\left(\\frac{e^x}{1-x}\\right)\\right|_{x=0}\n= m!\\sum_{j=0}^{m}\\frac{1}{j!}\n= \\sum_{j=0}^{m}\\binom{m}{j}(m-j)!.\n$$\nThe finite sum on the right is the natural-number form of the derivative in the paper. Multiplying the series for $e^x$ and $1/(1-x)$ gives the coefficient of $x^m$ as $\\sum_{j=0}^{m}1/j!$, and the derivative of order $m$ at zero multiplies that coefficient by $m!$.",
+          "title": "Gap between the two largest distinct vertex degrees in deterministic simplicial complexes",
+          "value": "Determines the exact gap between the two greatest distinct vertex degrees at every generation where both values exist in the unconstrained deterministic simplicial complex."
+        },
+        "zh": {
+          "statement": "对任意代次 $n\\ge 2$，设 $M(n)$ 和 $\\widetilde M(n)$ 分别为第 $n$ 代复形的互异顶点度值集合中的最大值和次大值。令 $m=n-2$，证明作者猜测的恒等式\n$$\nM(n)-\\widetilde M(n) = \\left.\\frac{d^{m}}{dx^{m}}\\!\\left(\\frac{e^x}{1-x}\\right)\\right|_{x=0}\n= m!\\sum_{j=0}^{m}\\frac{1}{j!}\n= \\sum_{j=0}^{m}\\binom{m}{j}(m-j)!.\n$$\n最右侧有限和是原文导数的自然数表达式。将 $e^x$ 和 $1/(1-x)$ 的幂级数相乘，得到 $x^m$ 的系数为 $\\sum_{j=0}^{m}1/j!$。在零点求 $m$ 阶导数即将该系数乘以 $m!$。",
+          "title": "确定性单纯复形的最大与次大互异顶点度之差",
+          "value": "确定无约束的确定性单纯复形中每个具有至少两种度值的代数的最大与次大互异顶点度之差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "Section Two, subsection C, Upper degrees, page five, equation forty-three and the sentence immediately following it.",
+        "path": "README.md",
+        "prior_credit": "S. N. Dorogovtsev and P. L. Krapivsky proposed the exact vertex-degree gap identity after inspecting the degree lists in the first arXiv version of their paper.",
+        "revision": "03477b2e25724d040bfa62a287f77056c423618b",
+        "sha256": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee"
+      },
+      "state": "preparing",
+      "target_digest": "a3e4f2c1ca13de6dd26e16975e266d8274f8deed3cb43dc2a2c0ccef6b784af2"
+    }
+  }
 }
