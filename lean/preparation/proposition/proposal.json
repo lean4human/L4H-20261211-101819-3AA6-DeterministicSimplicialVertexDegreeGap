@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer generation $n\\ge 2$, let $M(n)$ and $\\widetilde M(n)$ be the largest and second-largest elements of the set of distinct vertex degrees in the generation-$n$ complex.",
+      "id": "generation-and-labels",
+      "lean_fragment": "∀ (V : Type) [DecidableEq V] (root : V) (label : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry label) →\n    (∀ step parent, label step parent ≠ root) →\n    ∀ (n : ℕ), 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the unconstrained deterministic growth model. Generation zero consists of a single vertex. At each step, retain all the existing nonempty simplices. Assign a separate fresh vertex to each existing nonempty simplex, and add every face formed by adjoining that new vertex to a subset of its parent simplex, including the empty subset.",
+      "id": "growth-from-a-single-vertex",
+      "lean_fragment": "let complex : ℕ → Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V))\n          {{root}}\n          (fun step current =>\n            current ∪ current.biUnion (fun parent =>\n              parent.powerset.image (fun face => insert (label (step + 1) parent) face)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree of a vertex is the number of edges containing it.",
+      "id": "distinct-vertex-degrees",
+      "lean_fragment": "let faces := complex n\n      let degrees : Finset ℕ :=\n        (faces.filter (fun vertex => vertex.card = 1)).image (fun vertex =>\n          (faces.filter (fun edge => vertex ⊆ edge ∧ edge.card = 2)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $M(n)$ and $\\widetilde M(n)$ be the largest and second-largest elements of the set of distinct vertex degrees in the generation-$n$ complex.",
+      "id": "attained-ordered-extrema",
+      "lean_fragment": "∃ largest second : ℕ,\n        largest ∈ degrees ∧\n        second ∈ degrees ∧\n        second < largest ∧\n        (∀ k ∈ degrees, k ≤ largest) ∧\n        (∀ k ∈ degrees, k < largest → k ≤ second) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $m=n-2$, prove the conjectured identity\n$$\nM(n)-\\widetilde M(n) = \\left.\\frac{d^{m}}{dx^{m}}\\!\\left(\\frac{e^x}{1-x}\\right)\\right|_{x=0}\n= m!\\sum_{j=0}^{m}\\frac{1}{j!}\n= \\sum_{j=0}^{m}\\binom{m}{j}(m-j)!.\n$$",
+      "id": "exact-positive-gap",
+      "lean_fragment": "largest - second =\n          Finset.sum (Finset.range (m + 1)) (fun j => Nat.choose m j * Nat.factorial (m - j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03477b2e25724d040bfa62a287f77056c423618b",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies the exact gap in the unconstrained model. It expresses the derivative from the paper as a finite sum of binomial coefficients multiplied by factorials and requires both distinct extremal values to occur.",
+      "credit": "S. N. Dorogovtsev and P. L. Krapivsky posed the conjecture in equation forty-three of the first arXiv version of Deterministic simplicial complexes in 2025. They reported checks of early generations.",
+      "motivation": "The two highest distinct degrees describe the separation at the top of the vertex degree list. The authors observed an exact pattern in their early computations and asked whether it persists for every generation in which both values exist.",
+      "statement": "For every integer generation $n\\ge 2$, let $M(n)$ and $\\widetilde M(n)$ be the largest and second-largest elements of the set of distinct vertex degrees in the generation-$n$ complex. With $m=n-2$, prove the conjectured identity\n$$\nM(n)-\\widetilde M(n) = \\left.\\frac{d^{m}}{dx^{m}}\\!\\left(\\frac{e^x}{1-x}\\right)\\right|_{x=0}\n= m!\\sum_{j=0}^{m}\\frac{1}{j!}\n= \\sum_{j=0}^{m}\\binom{m}{j}(m-j)!.\n$$\nThe finite sum on the right is the natural-number form of the derivative in the paper. Multiplying the series for $e^x$ and $1/(1-x)$ gives the coefficient of $x^m$ as $\\sum_{j=0}^{m}1/j!$, and the derivative of order $m$ at zero multiplies that coefficient by $m!$.",
+      "title": "Gap between the two largest distinct vertex degrees in deterministic simplicial complexes"
+    },
+    "zh": {
+      "contribution": "本命题刻画无约束模型中两个最大互异顶点度的精确差值，把论文中的导数等价写成二项式系数与阶乘乘积的有限和，并要求两个极值都实际取到。",
+      "credit": "多罗戈夫采夫与克拉皮夫斯基在二〇二五年《确定性单纯复形》预印本第一版的第四十三式及其后一句提出了这一猜想，并报告了早期代次的计算检验。",
+      "motivation": "最大与次大互异顶点度之差刻画度值序列顶部的间距。作者从前几代的计算发现了一个精确规律，并猜想它在两个极值都存在的每一代都成立。",
+      "statement": "对任意代次 $n\\ge 2$，设 $M(n)$ 和 $\\widetilde M(n)$ 分别为第 $n$ 代复形的互异顶点度值集合中的最大值和次大值。令 $m=n-2$，证明作者猜测的恒等式\n$$\nM(n)-\\widetilde M(n) = \\left.\\frac{d^{m}}{dx^{m}}\\!\\left(\\frac{e^x}{1-x}\\right)\\right|_{x=0}\n= m!\\sum_{j=0}^{m}\\frac{1}{j!}\n= \\sum_{j=0}^{m}\\binom{m}{j}(m-j)!.\n$$\n最右侧有限和是原文导数的自然数表达式。将 $e^x$ 和 $1/(1-x)$ 的幂级数相乘，得到 $x^m$ 的系数为 $\\sum_{j=0}^{m}1/j!$。在零点求 $m$ 阶导数即将该系数乘以 $m!$。",
+      "title": "确定性单纯复形的最大与次大互异顶点度之差"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101819-3AA6-DeterministicSimplicialVertexDegreeGap",
+  "review_scope": {
+    "boundary_cases": "Generation zero has only degree zero and generation one only degree one. Generation two is the first eligible case and has distinct degrees one, two and three. At this generation the source derivative is of order zero and the finite sum has one term, equal to one.",
+    "correspondence": {
+      "conclusion": "There are attained largest and second-largest distinct vertex degrees whose difference is the specified finite sum. The sum equals the derivative at zero in the source.",
+      "correspondence": "The Lean recurrence keeps all old faces and inserts each fresh label into every subset of its parent. Finite image removes repeated degree values. Two membership conditions, strict ordering and the two universal bounds identify the last two degrees of the source list.",
+      "definitions": "Section Two, subsection A starts from one vertex and grows every nonempty face with its own new vertex. Vertex upper degree in the introduction counts incident edges, and equation thirty-two discards repetitions.",
+      "hypotheses": "Use the unconstrained model and any natural generation from two onward. The Lean labeling conditions ensure that each parent gets its own new vertex in each step and that this vertex is different from the seed.",
+      "reviewer": "site-review-DQ6pR23M-44GJtJcJ0s3Lw9P9_fhkHfrmKEZgqvNjwI",
+      "scope": "This formalizes the vertex gap conjecture in equation forty-three. The positive-dimensional shift in equation thirty-four and the later formulae for multiplicities or asymptotics have separate scopes.",
+      "source_statement": "Section Two, subsection C, page five of the first arXiv version states the exact difference in equation forty-three and conjectures its validity at every eligible generation."
+    },
+    "dependencies": "The target imports Mathlib for finite sets and natural arithmetic. Comparison with the source uses its growth and distinct-degree definitions and the coefficient formula for the product of the exponential and geometric series. The statement does not require an external theorem about positive dimensions.",
+    "domains": "Generation, degree, factorial argument and summation index are natural numbers in the target. The paper uses differentiation at zero and its value is identified with the natural finite sum by coefficient extraction.",
+    "nonvacuity": "Natural numbers admit a root and a globally injective code for a time and finite parent, for instance using binary codes for finite subsets and a pairing code shifted away from zero. At any eligible generation an immediately attached singleton child has degree one and the original vertex has at least two neighbors.",
+    "preparer": "site-publication-03477b2e25724d040bfa62a287f77056c423618b",
+    "reviewer": "site-review-DQ6pR23M-44GJtJcJ0s3Lw9P9_fhkHfrmKEZgqvNjwI",
+    "source_sha256": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee",
+    "target_digest": "a3e4f2c1ca13de6dd26e16975e266d8274f8deed3cb43dc2a2c0ccef6b784af2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. N. Dorogovtsev",
+      "P. L. Krapivsky"
+    ],
+    "locator": "Section Two, subsection C, Upper degrees, page five, equation forty-three and the sentence immediately following it.",
+    "path": "README.md",
+    "prior_credit": "S. N. Dorogovtsev and P. L. Krapivsky proposed the exact vertex-degree gap identity after inspecting the degree lists in the first arXiv version of their paper.",
+    "revision": "03477b2e25724d040bfa62a287f77056c423618b",
+    "sha256": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee"
+  },
+  "source_digest": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee",
+  "sources": {
+    "README.md": {
+      "sha256": "14fbecfe3b10aa134b767bc1c4bffd726b08e9cc11da91bfdc64cd00e092e0ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [DecidableEq V] (root : V) (label : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry label) →\n    (∀ step parent, label step parent ≠ root) →\n    ∀ (n : ℕ), 2 ≤ n →\n      let complex : ℕ → Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V))\n          {{root}}\n          (fun step current =>\n            current ∪ current.biUnion (fun parent =>\n              parent.powerset.image (fun face => insert (label (step + 1) parent) face)))\n      let faces := complex n\n      let degrees : Finset ℕ :=\n        (faces.filter (fun vertex => vertex.card = 1)).image (fun vertex =>\n          (faces.filter (fun edge => vertex ⊆ edge ∧ edge.card = 2)).card)\n      let m := n - 2\n      ∃ largest second : ℕ,\n        largest ∈ degrees ∧\n        second ∈ degrees ∧\n        second < largest ∧\n        (∀ k ∈ degrees, k ≤ largest) ∧\n        (∀ k ∈ degrees, k < largest → k ≤ second) ∧\n        largest - second =\n          Finset.sum (Finset.range (m + 1)) (fun j => Nat.choose m j * Nat.factorial (m - j))\n",
+    "state": "preparing",
+    "target_digest": "a3e4f2c1ca13de6dd26e16975e266d8274f8deed3cb43dc2a2c0ccef6b784af2"
+  },
+  "target_id": "proposition"
+}
